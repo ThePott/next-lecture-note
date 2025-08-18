@@ -1,8 +1,9 @@
 import React from 'react'
 
-const RoundedBox = ({children}) => {
+const RoundedBox = (props) => {
+  const { children, ...rest } = props
   return (
-    <div className='m-3 p-3 border-1 border-amber-300 rounded-xl'>
+    <div {...rest} className='m-3 p-3 border-1 border-amber-300 rounded-xl'>
       {children}
     </div>
   )
