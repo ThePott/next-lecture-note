@@ -1,6 +1,6 @@
 "use client"
 
-import RoundedBox from '@/error/RoundedBox'
+import RoundedBox from '@/components/RoundedBox'
 import { useRouter } from 'next/navigation'
 
 const ErrorBox = ({

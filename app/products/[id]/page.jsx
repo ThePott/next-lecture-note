@@ -1,4 +1,4 @@
-import RoundedBox from '@/error/RoundedBox'
+import RoundedBox from '@/components/RoundedBox'
 import axios from 'axios'
 import {cache} from 'react';
 

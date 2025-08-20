@@ -1,6 +1,7 @@
 import ProductBox from '@/components/products/ProductBox'
 import SortButtonGroup from '@/components/products/SortButtonGroup'
-import RoundedBox from '@/error/RoundedBox'
+import { CustomError } from '@/error/errorClass'
+import RoundedBox from '@/components/RoundedBox'
 import axios from 'axios'
 
 export const metadata = {
@@ -9,18 +10,19 @@ export const metadata = {
 }
 
 const ProductsPage = async ({ searchParams }) => {
-  //-----방어 로직 구현
   const resolved = await searchParams
   const sort = resolved.sort
+  
 
-  const response = await axios.get("http://localhost:8080/api/products")
+  const response = await axios.get("http://localhost:3000/api/products")
+  if (response.data.didFail) {
+    throw new CustomError("API", "---- Failed to get products through route handler")
+  }
+
   const productArray = response.data.data
-  console.log({ productArray })
-  debugger
-
-  const copiedArray = [...productArray]
-
-  sort && copiedArray.sort((a, b) => {
+  
+  //-----방어 로직 구현
+  sort && productArray.sort((a, b) => {
     switch (sort) {
       case "asc": return a.id - b.id
       case "desc": return b.id - a.id
@@ -34,7 +36,7 @@ const ProductsPage = async ({ searchParams }) => {
   return (
     <RoundedBox>
       <SortButtonGroup />
-      {copiedArray.map((product) => <ProductBox key={product.id} product={product} />)}
+      {productArray.map((product) => <ProductBox key={product.id} product={product} />)}
     </RoundedBox>
   )
 }

@@ -1,4 +1,4 @@
-import RoundedBox from '@/error/RoundedBox'
+import RoundedBox from '@/components/RoundedBox'
 import React from 'react'
 import axios from "axios"
 import { CustomError } from '@/error/errorClass'
