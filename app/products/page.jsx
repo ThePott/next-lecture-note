@@ -1,9 +1,12 @@
 import ProductBox from '@/components/products/ProductBox'
 import SortButtonGroup from '@/components/products/SortButtonGroup'
-import AdBannersPage from './@adBanners/page'
-import CategoriesPage from './@categories/page'
-import axios from 'axios'
 import RoundedBox from '@/error/RoundedBox'
+import axios from 'axios'
+
+export const metadata = {
+  title: '제품 리스트 페이지',
+  description: '넥스트 샵에서 판매중인 모든 상품을 볼 수 있는 페이지입니다',
+}
 
 const ProductsPage = async ({ searchParams }) => {
   //-----방어 로직 구현

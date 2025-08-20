@@ -4,8 +4,8 @@ const ProductsLayout = ({ children, adBanners, categories }) => {
   return (
     <div>
       <p>product layout</p>
-      {adBanners}
-      {categories}
+      {/* {adBanners} */}
+      {/* {categories} */}
       {children}
     </div>
   )
