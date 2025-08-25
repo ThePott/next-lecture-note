@@ -1,10 +1,9 @@
+import Form from '@/components/dashboard/Form';
 import RefreshButtonGroup from '@/components/dashboard/RefreshButtonGroup';
 import axios from 'axios';
 import { unstable_cache } from 'next/cache';
 import RoundedBox from "../../components/RoundedBox";
 import { CustomError } from "../../error/errorClass";
-import { handleSubmit } from '../actions/submit';
-import Form from '@/components/dashboard/Form';
 
 const getDataOrThrow = async (url) => {
   try {
@@ -24,7 +23,7 @@ const DashboardPage = async () => {
   )
   const cachedGetProductStatus = unstable_cache(
     async () => getDataOrThrow("http://localhost:8080/api/dashboard/product-status"),
-    ["product-status"],
+    ['product-status'],
     { tags: ["product-status"], revalidate: 20 }
   )
 

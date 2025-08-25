@@ -1,14 +1,13 @@
 "use server"
-import { z } from "zod"
+import axios from "axios"
 import { validationSchema } from "./validationSchema"
 
-export const handleSubmit = async (formData) => {
+export const handleSubmit = async (initialState, formData) => {
+
   const rawFormData = {
     title: formData.get('title'),
     description: formData.get('description'),
   }
-
-  console.log({ rawFormData })
 
   const validatedFields = validationSchema.safeParse({
     title: formData.get('title'),
@@ -16,9 +15,11 @@ export const handleSubmit = async (formData) => {
   })
 
   if (!validatedFields.success) {
-    const tree = z.treeifyError(validatedFields.error)
-    console.log({ tree }, validatedFields.error)
-
-    return { errors: tree }
+    return validatedFields.error.issues
   }
+
+  const response = await axios.post("http://localhost:8080/api/products", rawFormData)
+  const data = response.data
+
+  console.log({ data })
 }

@@ -36,7 +36,7 @@ const ProductsPage = async ({ searchParams }) => {
   return (
     <RoundedBox>
       <SortButtonGroup />
-      {productArray.map((product) => <ProductBox key={product.id} product={product} />)}
+      {productArray.map((product, index) => <ProductBox key={`${product.id}__${index}`} product={product} />)}
     </RoundedBox>
   )
 }
