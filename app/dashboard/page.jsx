@@ -1,7 +1,10 @@
+import RefreshButtonGroup from '@/components/dashboard/RefreshButtonGroup';
 import axios from 'axios';
-import { revalidateTag, unstable_cache } from 'next/cache';
+import { unstable_cache } from 'next/cache';
 import RoundedBox from "../../components/RoundedBox";
 import { CustomError } from "../../error/errorClass";
+import { handleSubmit } from '../actions/submit';
+import Form from '@/components/dashboard/Form';
 
 const getDataOrThrow = async (url) => {
   try {
@@ -28,17 +31,6 @@ const DashboardPage = async () => {
   const userStatus = await cachedGetUserStatus()
   const productStatus = await cachedGetProductStatus()
 
-
-  const refeshAll = async() => {
-    "use server"
-    revalidateTag("user-status")
-    revalidateTag("product-status")
-  }
-  const refreshUserStatus = async () => {
-    "use server"
-    revalidateTag("user-status")
-  }
-
   return (
     <>
       <RoundedBox>Date now: {Date.now()}</RoundedBox>
@@ -47,17 +39,9 @@ const DashboardPage = async () => {
 
       <RoundedBox>{JSON.stringify(productStatus)}</RoundedBox>
 
-      <RoundedBox>
-        <form action={refeshAll}>
-          <button >전체 새로고침</button>
-        </form>
-      </RoundedBox>
+      <RefreshButtonGroup />
 
-      <RoundedBox>
-        <form action={refreshUserStatus}>
-          <button >유저 현황 새로고침</button>
-        </form>
-      </RoundedBox>
+      <Form />
     </>
   )
 }
